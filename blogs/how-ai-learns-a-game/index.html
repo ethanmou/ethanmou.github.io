@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An introduction to DQN, reinforcement learning, rewards, exploration, experience replay, and target networks through Atari Breakout.">
+  <title>How Can AI Learn a Game Without Being Told the Right Moves? | Xingyun Mou</title>
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="site-title" href="../../index.html">Xingyun Mou</a>
+      <div class="nav-links">
+        <a href="../../index.html">Home</a>
+        <a href="../../research.html">Research</a>
+        <a href="../../blogs/" aria-current="page">Blogs</a>
+        <a href="../../bio.html">Bio</a>
+        <a href="../../files/Xingyun_Mou_CV.pdf">CV</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container article-page">
+    <header class="article-header">
+      <p class="back-to-blogs"><a href="../">&larr; Back to Understanding AI</a></p>
+      <p class="article-kicker">Understanding AI &middot; Article 2 of 5</p>
+      <h1>How Can AI Learn a Game Without Being Told the Right Moves?</h1>
+    </header>
+
+    <article class="article-body">
+      <p>In Breakout, you move a paddle to keep a ball in play and break bricks. The controls are straightforward. Selecting where the paddle will be a second later is not as simple. Imagine having to program a computer by giving the correct action label to every possible screen configuration. I would give up long before finishing the first level.</p>
+
+      <p>Reinforcement learning provides another configuration. The agent chooses actions in interaction with the environment and gets rewards as feedback. It learns to predict the consequence of its actions. Feedback can consist in a game score instead of action labels assigned to all screens by a teacher. But there remains a tough question: what are the actions of the past that should be credited for some reward received much later?</p>
+
+      <p>In their 2015 paper <em>Human-level control through deep reinforcement learning</em>, Volodymyr Mnih and colleagues tried to address this problem. They created a system that combines the image processing capability of a neural network with the technique of learning which actions lead to future rewards. For Breakout, observations are recent game frames, the actions are available controls, and the reward comes from changes in score. The network assigns Q-value to each possible action: a prediction of the accumulated future reward of making this action and keeping playing. Higher estimate means a better action choice.</p>
+
+      <p>For instance, there could be two paddle hits. One would keep the ball slightly longer but leave the paddle in the poor position, whereas the second would allow creating a good shot in several frames in the future. The capacity to estimate future reward gives an opportunity to choose the latter despite being quite similar initially. This is the idea of the algorithm in a nutshell. Reward estimations may be inaccurate and need to be corrected several times.</p>
+
+      <p>However, it is essential that the system has an opportunity to learn some new behavior. If not, it cannot learn something new and better than what it currently knows. To learn, the DQN occasionally makes random actions during training, alternating between estimating future rewards and gathering experience.</p>
+
+      <p>In my opinion, the most interesting part of the design of DQN is experience replay. The system stores all information related to the situation, action, reward and its outcome and then uses randomly selected samples to train. Frames in the game sequence are similar, therefore, receiving training data through random samples prevents repetition. Also, the original DQN included a second network, updated rarely, which allowed stabilizing the learning target.</p>
+
+      <p>The authors tested their method on 49 Atari games. They achieved more than 75% of those professional human tester's scores on 29 of the 49 games, but failed to do well in other ones. The same design was used for all games, but individual agents were trained separately for each of them. This is an example of demonstrating the power of a learning method, not of an agent becoming good enough in many games after training once.</p>
+
+      <p>I believe that this information, namely the fact that the results are ambiguous, leaves room for speculation about what issues this method was unable to solve.</p>
+
+      <p>Much engineering has been put into this approach. Scientists designed the process of observing, making actions, calculating the reward, and the training process itself. The agent developed its behavior under this design. I believe that it is crucial to separate these two concepts: "it figured out everything all by itself" implies some sort of magic.</p>
+
+      <p>However, it reminds me of an application of this technology in real life. What if we would be rewarding studying not for knowledge obtained but simply for the time spent at a table? This is just an example, but in general, there arises the question about how true to reality the score obtained really is.</p>
+
+      <p>DQN explains how the behaviors that would result in the desired goal can emerge without the need for action labels in each state. Actions, interactions, and rewards make up the experience and provide the guidance while the neural network learns through its estimations. The advantage of this technique is that actions can get improved through feedback. The problem is that feedback and the training environment determine the meaning of "improved actions."</p>
+
+      <section class="references" aria-labelledby="references-heading">
+        <h2 id="references-heading">References</h2>
+        <ul>
+          <li>Mnih et al. (2015), <a href="https://www.nature.com/articles/nature14236">Human-level control through deep reinforcement learning</a>. <a href="https://storage.googleapis.com/deepmind-media/dqn/DQNNaturePaper.pdf">Accessible paper PDF</a>.</li>
+          <li>Kumaran and Hassabis (2015), <a href="https://research.google/blog/from-pixels-to-actions-human-level-control-through-deep-reinforcement-learning/">From Pixels to Actions</a>.</li>
+        </ul>
+      </section>
+    </article>
+
+    <nav class="article-nav" aria-label="Article navigation">
+      <a href="../how-ai-connects-words/">&larr; Previous: How Does AI Connect the Words in a Sentence?</a>
+      <a class="next" href="../how-language-models-learn-from-feedback/">Next: How Can a Language Model Understand the Needs of People? &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; Xingyun Mou</p>
+    </div>
+  </footer>
+</body>
+</html>

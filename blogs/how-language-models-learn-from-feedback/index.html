@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An introduction to InstructGPT, demonstrations, preference comparisons, reward models, and reinforcement learning from human feedback.">
+  <title>How Can a Language Model Understand the Needs of People? | Xingyun Mou</title>
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="site-title" href="../../index.html">Xingyun Mou</a>
+      <div class="nav-links">
+        <a href="../../index.html">Home</a>
+        <a href="../../research.html">Research</a>
+        <a href="../../blogs/" aria-current="page">Blogs</a>
+        <a href="../../bio.html">Bio</a>
+        <a href="../../files/Xingyun_Mou_CV.pdf">CV</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container article-page">
+    <header class="article-header">
+      <p class="back-to-blogs"><a href="../">&larr; Back to Understanding AI</a></p>
+      <p class="article-kicker">Understanding AI &middot; Article 3 of 5</p>
+      <h1>How Can a Language Model Understand the Needs of People?</h1>
+    </header>
+
+    <article class="article-body">
+      <p>Using the language model, one can ask for an example of an email that requires an extension. While a logical response would be polite and contextual, an irrational response would demand an extension according to the story. All these responses would be valid texts, but not all will be useful for creating emails.</p>
+
+      <p>It is the motivation for the work called <em>Training language models to follow instructions with human feedback</em> by Long Ouyang et al., 2022. The InstructGPT approach by Long Ouyang et al. was intended to fill the gap between the two distinct language model tasks usually overlooked in fluent language usage: language modeling and answering user's query.</p>
+
+      <p>Let us now turn to the problem of automatic grading of the email task. There is no one good email. The length, tone, relevancy, and made-up excuses matter. Even the checklist may highlight the flaws, but the people might find it easier to compare two responses than to mathematically formulate the criteria for a good answer.</p>
+
+      <p>Demonstration training was used initially. Human annotators provided examples of good responses, which were used to retrain the language model. This procedure is known as supervised fine-tuning since it implies adjustment of a pretrained model through the example of good behavior. For our fictional email, the demonstration training will provide a proper wording without excuses.</p>
+
+      <p>Then comes comparison training. Several responses to one prompt were preferred by the annotators, while the reward model was trained to make such predictions automatically. It is a computer-made decision based on human input for further training, unlike the tedious procedure of manually grading each generated response.</p>
+
+      <p>Finally, reinforcement learning adjusted the model based on its preferences. The language model generated responses, got feedback from the reward model, and adjusted towards high scores. This whole workflow is known as reinforcement learning from human feedback, or RLHF. In this research, the reinforcement learning step discouraged deviation from the previous model.</p>
+
+      <p>My visualization of the difference between demonstration and comparison is that the former is "this is one possible solution," while the latter means "this option among the others better fits the requirement." Thus, these two signals give us more information on acceptable behavior in combination with each other than separate ones. This example explains the model but does not claim to be its understanding.</p>
+
+      <p>It is surprising that in this research, people tend to favor answers of the 1.3-billion-parameter InstructGPT compared to those of the 175-billion-parameters GPT-3 to prompts in this research. Parameters are those parts of a model that can be adjusted. Even though this example demonstrates the importance of the goals of the training, it does not mean that the small model works better than the big one in all cases.</p>
+
+      <p>The problem is in figuring out whose preferences need to be accounted for. The email polite in accordance with the principles of etiquette may be considered impolite by other people. As mentioned in the paper accompanying this research, OpenAI understands that the training takes place in accordance with the preferences of labelers, researchers, and chosen tasks of users. Such training cannot ensure the generalizability to other people's preferences.</p>
+
+      <p>It is crucial to understand the difference between liking something and assessing its quality. Even if you have written an ideal email with a fabricated excuse for your being sick, your email is not entirely satisfactory. Though the increase in the honesty of models takes place, the errors of the latter still exist. I am certain that the positive experience can help with verification.</p>
+
+      <p>All this training should be separated from interaction with the individual model. Feedback provided in the user interface cannot imply the immediate adjustment of the model's weights. The paper discusses two phases of the process - data collection and training. The value of the paper is in the way how to make responses more aligned with the preferences of humans and their influence on the assistant.</p>
+
+      <section class="references" aria-labelledby="references-heading">
+        <h2 id="references-heading">References</h2>
+        <ul>
+          <li>Ouyang et al. (2022), <a href="https://arxiv.org/abs/2203.02155">Training language models to follow instructions with human feedback</a>.</li>
+          <li>OpenAI (2022), <a href="https://openai.com/index/instruction-following/">Aligning language models to follow instructions</a>.</li>
+        </ul>
+      </section>
+    </article>
+
+    <nav class="article-nav" aria-label="Article navigation">
+      <a href="../how-ai-learns-a-game/">&larr; Previous: How Can AI Learn a Game Without Being Told the Right Moves?</a>
+      <a class="next" href="../how-ai-matches-pictures-and-words/">Next: How Does AI Match a Picture with Words? &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; Xingyun Mou</p>
+    </div>
+  </footer>
+</body>
+</html>

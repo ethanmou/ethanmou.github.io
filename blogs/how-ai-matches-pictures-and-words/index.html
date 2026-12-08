@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An introduction to CLIP, contrastive image-text learning, shared embeddings, zero-shot classification, and the limits of similarity.">
+  <title>How Does AI Match a Picture with Words? | Xingyun Mou</title>
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="site-title" href="../../index.html">Xingyun Mou</a>
+      <div class="nav-links">
+        <a href="../../index.html">Home</a>
+        <a href="../../research.html">Research</a>
+        <a href="../../blogs/" aria-current="page">Blogs</a>
+        <a href="../../bio.html">Bio</a>
+        <a href="../../files/Xingyun_Mou_CV.pdf">CV</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container article-page">
+    <header class="article-header">
+      <p class="back-to-blogs"><a href="../">&larr; Back to Understanding AI</a></p>
+      <p class="article-kicker">Understanding AI &middot; Article 4 of 5</p>
+      <h1>How Does AI Match a Picture with Words?</h1>
+    </header>
+
+    <article class="article-body">
+      <p>Imagine a folder with pictures captured at the campus, and the task is to find out pictures with basketball players on them. In this case, the names of the pictures are IMG_4082, and the search among those pictures with these names will not bring anything. What is needed is a method for matching visual content of an image with just an ordinary phrase.</p>
+
+      <p>CLIP algorithm provides the solution to such problem. In the paper <em>Learning Transferable Visual Models From Natural Language Supervision</em> (2021) authors Alec Radford et al. presented the concept of their approach to image-text learning when the model is trained using descriptions, instead of a predefined number of classes.</p>
+
+      <p>Therefore, let us take an example of batch with images of basketball players, images of a library with descriptions and lunch with three descriptions. In the CLIP algorithm two different neural networks for images and descriptions were applied to produce a set of numbers called embeddings to compare the objects.</p>
+
+      <p>The process of contrastive learning can be defined as the ability of the model to distinguish between the right pair and all other variants. The caption for the basketball picture should get higher scores than for the lunch picture and vice versa. It means that the caption of the game should look similar to the picture of it, but not to other images. With many batches, the model adjusts its way of describing both the images and languages.</p>
+
+      <p>In my particular situation, I believe the concept of common space should refer to the meeting point rather than the translation. In fact, the system is not intended to produce captions to each image. A good representation of the image is required to be able to compare images and their textual description. This is needed because the initial CLIP is not a chatbot providing you with descriptions of your photos.</p>
+
+      <p>Once the model is trained, it starts reviewing candidates, such as "photo of a basketball game", "photo of a classroom", and "photo of a sandwich". After that, the system starts comparing an image representation and representations of descriptions and choosing the most similar one. The similarity approach makes it possible to rank images in the folder by their relevance to the "basketball" caption.</p>
+
+      <p>Flexibility is shown when we change descriptions. Conventional classifiers require retraining to adjust their predefined categories. CLIP is able to compare an image with new labels, and there is no need to train the model on labeled examples specifically for this classification task. It is called zero-shot classification. "Zero-shot" means that there is a specific setup for the task, but the model has been pre-trained on a large amount of datasets first.</p>
+
+      <p>The models are trained on 400 million pairs of images and their texts. As an example, the model based on CLIP showed the same accuracy of image classification on ImageNet as initial ResNet-50 classifier for images on ImageNet, but with no training on ImageNet dataset. This fact proves the usefulness of transfer; however, it says that the model is not efficient at classifying each new category and photo.</p>
+
+      <p>The reason for that is clear - it lies in the moment when we switch from searching "basketball" to "exactly three students playing basketball". It is another thing to recognize a scene and another thing to count people in it. As OpenAI noted in its discussions, counting and other similar abstract actions were weak points of CLIP. A good likeness can conceal some important feature.</p>
+
+      <p>Describing candidates is an issue worth considering too. If we have several wrong interpretations in our list, choosing the best of them will bring us an unrelated label. I would regard similarity score as a tool for finding images suitable to the request and then checking if they actually fit it.</p>
+
+      <p>The thing that I like about CLIP is the change in the way a visual task is formulated. Now we can formulate the request in natural language and compare it with images. Thus, we make our folder much more searchable. To ask something specific about a certain photo requires another ability though. It is the ability to generate an answer based on the picture.</p>
+
+      <section class="references" aria-labelledby="references-heading">
+        <h2 id="references-heading">References</h2>
+        <ul>
+          <li>Radford et al. (2021), <a href="https://arxiv.org/abs/2103.00020">Learning Transferable Visual Models From Natural Language Supervision</a>.</li>
+          <li>OpenAI (2021), <a href="https://openai.com/index/clip/">CLIP: Connecting text and images</a>.</li>
+        </ul>
+      </section>
+    </article>
+
+    <nav class="article-nav" aria-label="Article navigation">
+      <a href="../how-language-models-learn-from-feedback/">&larr; Previous: How Can a Language Model Understand the Needs of People?</a>
+      <a class="next" href="../how-ai-talks-about-images/">Next: How Does an AI Learn to Talk About What It Sees? &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; Xingyun Mou</p>
+    </div>
+  </footer>
+</body>
+</html>

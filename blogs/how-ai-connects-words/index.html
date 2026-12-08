@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An introduction to Transformers, self-attention, context, and positional encoding through an everyday sentence.">
+  <title>How Does AI Connect the Words in a Sentence? | Xingyun Mou</title>
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="site-title" href="../../index.html">Xingyun Mou</a>
+      <div class="nav-links">
+        <a href="../../index.html">Home</a>
+        <a href="../../research.html">Research</a>
+        <a href="../../blogs/" aria-current="page">Blogs</a>
+        <a href="../../bio.html">Bio</a>
+        <a href="../../files/Xingyun_Mou_CV.pdf">CV</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container article-page">
+    <header class="article-header">
+      <p class="back-to-blogs"><a href="../">&larr; Back to Understanding AI</a></p>
+      <p class="article-kicker">Understanding AI &middot; Article 1 of 5</p>
+      <h1>How Does AI Connect the Words in a Sentence?</h1>
+    </header>
+
+    <article class="article-body">
+      <p>The sentence "Maya put the cake in the fridge because it was melting" appears pretty straightforward. "It" refers to the cake. Replace "melting" with "empty," and the fridge becomes the more probable reference. The words don't change at all, but their connections do. This is the type of problem a model based on dictionary definitions of words will have hard time solving.</p>
+
+      <p>And this is the aspect of language technology I find the most fascinating: the meaning of a word depends on its company. The task is to teach a computer to capture that company and use it properly, especially if it is located some distance away.</p>
+
+      <p>In their 2017 paper <em>Attention Is All You Need</em>, Ashish Vaswani and his colleagues introduced the Transformer. Previously used approaches to processing sentences typically passed the information through a series of transformations, which were usually done in a certain order. Attention already existed. The innovation was making it central to connecting the information throughout a sequence, including direct connections between distant positions.</p>
+
+      <p>Here is the good starting point: words or subwords are represented as numeric lists called embeddings. There is no need to look at the numbers one by one. Just consider them as a way to encode information in such a way that the system can process it.</p>
+
+      <p>Self-attention operates on this representation using information contained in the same sequence. It calculates how strongly the current position connects to all other positions and aggregates information from them. This scheme of connections is learned during training; no one ever writes the rules like "cakes melt and fridges sometimes lack food."</p>
+
+      <p>In order to calculate the new representation of our sentence "it," it will be supplied with the information from "cake," "fridge," and "melting," with different weights. The task here is to generate a representation conditioned by this very sentence, not a generic one regardless of which particular instance of "it" we are dealing with. With every round of learning, the representations can incorporate more contextual information.</p>
+
+      <p>The analogy that I find most appropriate here is that of a collaborative document: the comment can relate to the paragraph written several pages ago, so the direct reference is helpful. The self-attention allows establishing the computational connection in the text. The analogy stops here since the system does not need to learn the intentions of the person; the calculations suffice.</p>
+
+      <p>And here comes another twist. "The dog chased the student" and "The student chased the dog" are the same sequences of words. In order to establish the connections, any connection-based model must know the order of words. The initial Transformer solves the problem using positional encodings: numerical signals that tell which position is occupied by the piece.</p>
+
+      <p>The paper tested the proposed architecture on English-to-German and English-to-French translation, showing better results than any previously published models under the comparisons made. But the real winner was the possibility to do most of the training computations in parallel, which made the architecture more than just an elegant solution to pronoun problem.</p>
+
+      <p>Now try the same sentence, but with "it" replaced by the noun you believe is correct. And then replace the last word and rethink the interpretation. I like this little test because it allows feeling how the context works: the interpretation is dependent on a number of words working together in a pretty normal sentence.</p>
+
+      <p>That said, the attention is not a way to detect the inherent truth. A model can establish connections between the right words and still be wrong. Also, the original translation model and the language generator have different rules regarding the information available to it: the generator cannot access the information not generated yet. "Connect the context" doesn't mean "know everything."</p>
+
+      <p>One concept I would remember from this paper before studying any architecture diagram is that a word's representation can be updated based on its connections with other words. In the cake sentence, the information is found between the words. The self-attention allows the model to learn how to use it.</p>
+
+      <section class="references" aria-labelledby="references-heading">
+        <h2 id="references-heading">References</h2>
+        <ul>
+          <li>Vaswani et al. (2017), <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>.</li>
+          <li>Uszkoreit (2017), <a href="https://research.google/blog/transformer-a-novel-neural-network-architecture-for-language-understanding/">Transformer: A Novel Neural Network Architecture for Language Understanding</a>.</li>
+        </ul>
+      </section>
+    </article>
+
+    <nav class="article-nav" aria-label="Article navigation">
+      <span aria-hidden="true"></span>
+      <a class="next" href="../how-ai-learns-a-game/">Next: How Can AI Learn a Game Without Being Told the Right Moves? &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; Xingyun Mou</p>
+    </div>
+  </footer>
+</body>
+</html>

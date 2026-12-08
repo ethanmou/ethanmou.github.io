@@ -274,6 +274,122 @@ h2 {
   max-width: 760px;
 }
 
+.blog-list {
+  display: grid;
+  gap: 18px;
+}
+
+.blog-card {
+  padding: 24px 26px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.blog-card-number,
+.article-kicker {
+  margin: 0 0 7px;
+  color: var(--muted);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.blog-card h2 {
+  margin-bottom: 10px;
+}
+
+.blog-card h2 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.blog-card h2 a:hover,
+.blog-card h2 a:focus {
+  color: var(--accent);
+}
+
+.blog-card p:last-child {
+  margin-bottom: 0;
+}
+
+.blog-summary {
+  color: var(--muted);
+}
+
+.article-page {
+  padding: 58px 0 72px;
+}
+
+.article-header,
+.article-body,
+.article-nav {
+  max-width: 760px;
+}
+
+.article-header {
+  margin-bottom: 38px;
+}
+
+.article-header h1 {
+  font-size: clamp(32px, 5vw, 48px);
+}
+
+.article-body {
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+.article-body p {
+  margin: 0 0 1.25em;
+}
+
+.references {
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.references h2 {
+  margin-bottom: 14px;
+}
+
+.references li + li {
+  margin-top: 10px;
+}
+
+.article-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 44px;
+  padding-top: 26px;
+  border-top: 1px solid var(--border);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+
+.article-nav a {
+  display: block;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.article-nav .next {
+  text-align: right;
+}
+
+.back-to-blogs {
+  margin: 0 0 18px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+
 .site-footer {
   padding: 32px 0;
   border-top: 1px solid var(--border);
@@ -317,5 +433,25 @@ h2 {
 
   .project {
     padding: 20px;
+  }
+
+  .blog-card {
+    padding: 20px;
+  }
+
+  .article-page {
+    padding-top: 46px;
+  }
+
+  .article-body {
+    font-size: 17px;
+  }
+
+  .article-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .article-nav .next {
+    text-align: left;
   }
 }

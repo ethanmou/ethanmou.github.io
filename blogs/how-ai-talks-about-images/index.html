@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An introduction to LLaVA, visual instruction tuning, and how a projector connects image features with a language model.">
+  <title>How Does an AI Learn to Talk About What It Sees? | Xingyun Mou</title>
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="site-title" href="../../index.html">Xingyun Mou</a>
+      <div class="nav-links">
+        <a href="../../index.html">Home</a>
+        <a href="../../research.html">Research</a>
+        <a href="../../blogs/" aria-current="page">Blogs</a>
+        <a href="../../bio.html">Bio</a>
+        <a href="../../files/Xingyun_Mou_CV.pdf">CV</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container article-page">
+    <header class="article-header">
+      <p class="back-to-blogs"><a href="../">&larr; Back to Understanding AI</a></p>
+      <p class="article-kicker">Understanding AI &middot; Article 5 of 5</p>
+      <h1>How Does an AI Learn to Talk About What It Sees?</h1>
+    </header>
+
+    <article class="article-body">
+      <p>There are many questions that one can pose about an image. Consider, for example, an event poster of a university lecture. What time will the lecture be held at? Where will it be held? Will one need to register? Anyone who recognizes the objects in the picture is just scratching the surface. The true difficulty lies in making a connection between the picture and the particular information the reader needs.</p>
+
+      <p>And this is precisely why the work titled <em>Visual Instruction Tuning</em> by Haotian Liu et al. from 2023 and the concept of LLaVA are interesting. The initial idea consisted in connecting an existing vision system with an existing language model and training both of them in interacting with instructions related to images. Such an approach gave a possibility of studying in practice the participation of visual information in communication.</p>
+
+      <p>What I find important here is the question about what should be passed between the two systems. A language model cannot take a JPEG file and use it as any other word. First of all, the image should have some representation in a form acceptable for the language model. Then the language model should learn to understand the instructions regarding such a representation.</p>
+
+      <p>In the original LLaVA, an image encoder based on CLIP extracts features from the image. Then, a learned projector, which is actually a small connecting layer, maps the extracted features to a suitable representation for the language model. Finally, the language model gets the visual information and the user's request and gives an answer.</p>
+
+      <p>In my imagination, the role of the projector is played by an adapter that connects two devices, with one exception: it learns its settings from data. That makes it clear why bridging two capable components is a training problem. Successful electrical connection will not be sufficient for any of the devices to understand what signals the other sends.</p>
+
+      <p>In the course of this study, two stages in the training process of the authors' system have been identified. At the first stage, examples of captions helped to train the connection while the two basic components remained unchanged. At the second stage, examples of instruction helped to train the projector and language model to provide a response to queries. It is worth noting that the second stage - instruction tuning - enables learning the pattern of response based on examples of instructions and responses.</p>
+
+      <p>The fact that GPT-4 model without visuals was used in the generation of training conversation based on description and structural characteristics of images but not the images themselves is significant since the term "AI-generated visual training data" implies the process of perception of the images by the model and the description of them.</p>
+
+      <p>It is possible to emphasize the importance of instruction examples during training. Speaking about the evaluation of the system through the COCO dataset, it is possible to note that the system which has been trained through all the instruction examples has demonstrated significantly better results than the system which has never been trained with such examples. Nevertheless, the answers have been evaluated in accordance with the text descriptions created with the help of GPT-4, thus the results are related to the process of evaluation, but not to visual intelligence.</p>
+
+      <p>But the most significant thing to mention about this particular case is the fact of the failure of the experiment. LLaVA, having been asked whether there was any strawberry-flavored yogurt on the image, answered positively whereas the image contained only pieces of yogurt and strawberry. In this case, the relations between the objects, which were not even on the image, have been created.</p>
+
+      <p>Regarding the poster for the event, however, being right about the time may not be sufficient for me. First, what I will be looking for in the model is the text on the poster to find out whether it is authentic or made up, and the text on the poster is too small to read.</p>
+
+      <p>In making a decision to go around the campus or not, room number is more relevant information compared to the description of the colors of the poster.</p>
+
+      <p>Different ways of linking models, training data, and architecture exist in visual language system techniques. It is the process involved during the training, where the connection is made between the visual data that is input and the visual questions that are asked. The image features should be translated into useful data and the model should be trained to answer.</p>
+
+      <section class="references" aria-labelledby="references-heading">
+        <h2 id="references-heading">References</h2>
+        <ul>
+          <li>Liu et al. (2023), <a href="https://arxiv.org/abs/2304.08485">Visual Instruction Tuning</a>.</li>
+          <li>Liu and collaborators, <a href="https://llava-vl.github.io/">LLaVA project page</a>.</li>
+        </ul>
+      </section>
+    </article>
+
+    <nav class="article-nav" aria-label="Article navigation">
+      <a href="../how-ai-matches-pictures-and-words/">&larr; Previous: How Does AI Match a Picture with Words?</a>
+      <span aria-hidden="true"></span>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; Xingyun Mou</p>
+    </div>
+  </footer>
+</body>
+</html>
