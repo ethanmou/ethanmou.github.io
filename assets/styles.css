@@ -286,7 +286,6 @@ h2 {
   border-radius: 6px;
 }
 
-.blog-card-number,
 .article-kicker {
   margin: 0 0 7px;
   color: var(--muted);
@@ -356,7 +355,11 @@ h2 {
   margin-bottom: 14px;
 }
 
-.references li + li {
+.reference-list p {
+  margin: 0;
+}
+
+.reference-list p + p {
   margin-top: 10px;
 }
 
